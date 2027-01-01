@@ -1,0 +1,480 @@
+{
+  "calibration": {
+    "true_params": {
+      "compute_efficiency": 0.55,
+      "bw_efficiency": 0.69,
+      "overhead_scale": 1.35,
+      "tp_comm_scale": 1.22,
+      "roofline_blend": 0.19
+    },
+    "fitted_params": {
+      "compute_efficiency": 0.5617,
+      "bw_efficiency": 0.687,
+      "overhead_scale": 1.0638,
+      "tp_comm_scale": 1.2746,
+      "roofline_blend": 0.2187
+    },
+    "train_mape_pct": 0.6393,
+    "val_mape_pct": 1.1078,
+    "val_ttft_mape_pct": 2.7206,
+    "val_tpot_mape_pct": 0.4537,
+    "val_throughput_mape_pct": 0.1492,
+    "evaluations": 540
+  },
+  "policy_ablation": {
+    "regimes": {
+      "multi_turn_agent_shared_prefix": {
+        "fcfs_no_chunk": {
+          "completed": 500,
+          "block_leaks": 0,
+          "preemptions": 0,
+          "apc_hit_rate_pct": 0.0,
+          "ttft_p95_ms": 31239.08,
+          "tpot_p95_ms": 111.47,
+          "sla_attainment_pct": 0.0,
+          "goodput_rps": 0.0,
+          "throughput_tok_per_s": 9896.4,
+          "usd_per_1m_tokens": 0.053,
+          "trace_sha256": "54e177762ad8b1aa"
+        },
+        "fcfs_chunked_prefill": {
+          "completed": 500,
+          "block_leaks": 0,
+          "preemptions": 0,
+          "apc_hit_rate_pct": 0.0,
+          "ttft_p95_ms": 25449.73,
+          "tpot_p95_ms": 86.77,
+          "sla_attainment_pct": 0.0,
+          "goodput_rps": 0.0,
+          "throughput_tok_per_s": 11105.3,
+          "usd_per_1m_tokens": 0.0473,
+          "trace_sha256": "4e3721d0681e1971"
+        },
+        "apc_prefix_aware": {
+          "completed": 500,
+          "block_leaks": 0,
+          "preemptions": 0,
+          "apc_hit_rate_pct": 84.02,
+          "ttft_p95_ms": 333.17,
+          "tpot_p95_ms": 22.46,
+          "sla_attainment_pct": 92.6,
+          "goodput_rps": 19.978,
+          "throughput_tok_per_s": 24125.6,
+          "usd_per_1m_tokens": 0.0218,
+          "trace_sha256": "886c3d741664eb74"
+        },
+        "cost_sla_adaptive": {
+          "completed": 500,
+          "block_leaks": 0,
+          "preemptions": 0,
+          "apc_hit_rate_pct": 83.51,
+          "ttft_p95_ms": 241.2,
+          "tpot_p95_ms": 23.57,
+          "sla_attainment_pct": 95.2,
+          "goodput_rps": 20.539,
+          "throughput_tok_per_s": 24125.3,
+          "usd_per_1m_tokens": 0.0218,
+          "trace_sha256": "a8a82aa69983fa1c"
+        }
+      },
+      "long_context_rag_burst": {
+        "fcfs_no_chunk": {
+          "completed": 500,
+          "block_leaks": 0,
+          "preemptions": 0,
+          "apc_hit_rate_pct": 0.0,
+          "ttft_p95_ms": 15518.89,
+          "tpot_p95_ms": 102.01,
+          "sla_attainment_pct": 0.0,
+          "goodput_rps": 0.0,
+          "throughput_tok_per_s": 9525.7,
+          "usd_per_1m_tokens": 0.0551,
+          "trace_sha256": "16ba2f0a18e2988d"
+        },
+        "fcfs_chunked_prefill": {
+          "completed": 500,
+          "block_leaks": 0,
+          "preemptions": 0,
+          "apc_hit_rate_pct": 0.0,
+          "ttft_p95_ms": 10226.14,
+          "tpot_p95_ms": 81.1,
+          "sla_attainment_pct": 0.0,
+          "goodput_rps": 0.0,
+          "throughput_tok_per_s": 10776.4,
+          "usd_per_1m_tokens": 0.0487,
+          "trace_sha256": "93e23201ca1db00d"
+        },
+        "apc_prefix_aware": {
+          "completed": 500,
+          "block_leaks": 0,
+          "preemptions": 0,
+          "apc_hit_rate_pct": 59.14,
+          "ttft_p95_ms": 270.58,
+          "tpot_p95_ms": 31.87,
+          "sla_attainment_pct": 92.4,
+          "goodput_rps": 14.455,
+          "throughput_tok_per_s": 14356.3,
+          "usd_per_1m_tokens": 0.0366,
+          "trace_sha256": "4dc79ef7dc4e20dc"
+        },
+        "cost_sla_adaptive": {
+          "completed": 500,
+          "block_leaks": 0,
+          "preemptions": 0,
+          "apc_hit_rate_pct": 58.9,
+          "ttft_p95_ms": 233.48,
+          "tpot_p95_ms": 26.4,
+          "sla_attainment_pct": 95.8,
+          "goodput_rps": 14.988,
+          "throughput_tok_per_s": 14357.5,
+          "usd_per_1m_tokens": 0.0366,
+          "trace_sha256": "7d01f6c2f698c444"
+        }
+      },
+      "mixed_coding_decode_heavy": {
+        "fcfs_no_chunk": {
+          "completed": 500,
+          "block_leaks": 0,
+          "preemptions": 0,
+          "apc_hit_rate_pct": 0.0,
+          "ttft_p95_ms": 14690.08,
+          "tpot_p95_ms": 37.28,
+          "sla_attainment_pct": 9.0,
+          "goodput_rps": 0.679,
+          "throughput_tok_per_s": 7528.2,
+          "usd_per_1m_tokens": 0.0697,
+          "trace_sha256": "a216cfb0bf37803a"
+        },
+        "fcfs_chunked_prefill": {
+          "completed": 500,
+          "block_leaks": 0,
+          "preemptions": 0,
+          "apc_hit_rate_pct": 0.0,
+          "ttft_p95_ms": 9728.57,
+          "tpot_p95_ms": 33.98,
+          "sla_attainment_pct": 13.8,
+          "goodput_rps": 1.131,
+          "throughput_tok_per_s": 8177.3,
+          "usd_per_1m_tokens": 0.0642,
+          "trace_sha256": "259fe42abb1b41a6"
+        },
+        "apc_prefix_aware": {
+          "completed": 500,
+          "block_leaks": 0,
+          "preemptions": 0,
+          "apc_hit_rate_pct": 66.61,
+          "ttft_p95_ms": 78.9,
+          "tpot_p95_ms": 19.1,
+          "sla_attainment_pct": 100.0,
+          "goodput_rps": 9.883,
+          "throughput_tok_per_s": 9859.0,
+          "usd_per_1m_tokens": 0.0533,
+          "trace_sha256": "a85e7f8f63b439a0"
+        },
+        "cost_sla_adaptive": {
+          "completed": 500,
+          "block_leaks": 0,
+          "preemptions": 0,
+          "apc_hit_rate_pct": 66.61,
+          "ttft_p95_ms": 80.48,
+          "tpot_p95_ms": 19.12,
+          "sla_attainment_pct": 100.0,
+          "goodput_rps": 9.883,
+          "throughput_tok_per_s": 9859.5,
+          "usd_per_1m_tokens": 0.0532,
+          "trace_sha256": "104c164eeb22a7a3"
+        }
+      }
+    },
+    "total_block_leaks": 0
+  },
+  "pareto": {
+    "total_configs_evaluated": 451,
+    "sla_compliant_count": 273,
+    "pareto_points_count": 5,
+    "naive_baseline": {
+      "gpu_sku": "H100-80G",
+      "tp_degree": 1,
+      "policy": "fcfs_no_chunk",
+      "usd_per_1m_tokens": 0.032,
+      "goodput_rps": 2.405,
+      "ttft_p95_ms": 1511.42,
+      "tpot_p95_ms": 38.44,
+      "sla_compliant": false
+    },
+    "cheapest_sla": {
+      "gpu_sku": "RTX-PRO-6000-Blackwell-96G",
+      "tp_degree": 1,
+      "policy": "apc_prefix_aware",
+      "max_num_batched_tokens": 1024,
+      "max_num_seqs": 64,
+      "enable_prefix_cache": true,
+      "usd_per_1m_tokens": 0.0167,
+      "goodput_rps": 24.822,
+      "ttft_p95_ms": 39.62,
+      "tpot_p95_ms": 17.35
+    },
+    "cost_savings_vs_naive_pct": 47.83,
+    "goodput_gain_vs_naive_pct": 1019.96
+  },
+  "multimodel_pd": {
+    "models": {
+      "Qwen3-8B": {
+        "weights_gb": 15.26,
+        "kv_bytes_per_token": 147456,
+        "workload": "long_context_rag_burst",
+        "calibrated_profile": {
+          "compute_efficiency": 0.64,
+          "bw_efficiency": 0.75,
+          "overhead_scale": 1.04,
+          "tp_comm_scale": 1.05,
+          "roofline_blend": 0.14
+        },
+        "comparison": {
+          "gpu_sku": "A100-80G",
+          "model_name": "Qwen3-8B",
+          "total_gpus": 2,
+          "pd_split": "1P1D (TP=1/replica)",
+          "kv_link_gbps": 400.0,
+          "colocated_fcfs_chunked": {
+            "mode": "colocated_tp2_fcfs_chunked",
+            "total_gpus": 2,
+            "feasible": true,
+            "completed": 220,
+            "block_leaks": 0,
+            "apc_hit_rate_pct": 0.0,
+            "ttft_p50_ms": 110.86,
+            "ttft_p95_ms": 359.48,
+            "tpot_p50_ms": 13.2,
+            "tpot_p95_ms": 39.21,
+            "sla_attainment_pct": 80.0,
+            "goodput_rps": 12.772,
+            "throughput_tok_per_s": 14377.5,
+            "usd_per_1m_tokens": 0.073,
+            "trace_sha256": "ce521f94f6f4319569ec63b86521fff9afe50d12bb0a0f88851dbd80f40abe90"
+          },
+          "colocated_cost_sla_adaptive": {
+            "mode": "colocated_tp2_cost_sla_adaptive",
+            "total_gpus": 2,
+            "feasible": true,
+            "completed": 220,
+            "block_leaks": 0,
+            "apc_hit_rate_pct": 53.38,
+            "ttft_p50_ms": 19.8,
+            "ttft_p95_ms": 94.89,
+            "tpot_p50_ms": 7.98,
+            "tpot_p95_ms": 11.44,
+            "sla_attainment_pct": 100.0,
+            "goodput_rps": 15.995,
+            "throughput_tok_per_s": 14405.0,
+            "usd_per_1m_tokens": 0.0729,
+            "trace_sha256": "abaacb434438df0deb2b42372f99e972972de95acece55fad8ed64907c4ad771"
+          },
+          "disaggregated_pd": {
+            "mode": "disaggregated_pd_1P1D",
+            "total_gpus": 2,
+            "feasible": true,
+            "completed": 220,
+            "block_leaks": 0,
+            "prefill_block_leaks": 0,
+            "decode_block_leaks": 0,
+            "apc_hit_rate_pct": 53.38,
+            "mean_kv_transfer_ms": 4.354,
+            "p95_kv_transfer_ms": 13.684,
+            "ttft_p50_ms": 61.44,
+            "ttft_p95_ms": 366.13,
+            "tpot_p50_ms": 12.82,
+            "tpot_p95_ms": 13.8,
+            "sla_attainment_pct": 88.18,
+            "goodput_rps": 13.668,
+            "throughput_tok_per_s": 13959.0,
+            "usd_per_1m_tokens": 0.0752,
+            "trace_sha256": "c435559279c190779acfe7498adda4db7bdfe6da4502a34719d90940481e9986"
+          },
+          "pd_tpot_p95_reduction_vs_colocated_fcfs_pct": 64.8,
+          "zero_leaks_all_modes": true
+        }
+      },
+      "Qwen3-32B": {
+        "weights_gb": 61.09,
+        "kv_bytes_per_token": 262144,
+        "workload": "long_context_rag_burst",
+        "calibrated_profile": {
+          "compute_efficiency": 0.68,
+          "bw_efficiency": 0.78,
+          "overhead_scale": 1.14,
+          "tp_comm_scale": 1.12,
+          "roofline_blend": 0.16
+        },
+        "comparison": {
+          "gpu_sku": "A100-80G",
+          "model_name": "Qwen3-32B",
+          "total_gpus": 4,
+          "pd_split": "1P1D (TP=2/replica)",
+          "kv_link_gbps": 400.0,
+          "colocated_fcfs_chunked": {
+            "mode": "colocated_tp4_fcfs_chunked",
+            "total_gpus": 4,
+            "feasible": true,
+            "completed": 220,
+            "block_leaks": 0,
+            "apc_hit_rate_pct": 0.0,
+            "ttft_p50_ms": 1413.34,
+            "ttft_p95_ms": 4231.36,
+            "tpot_p50_ms": 67.47,
+            "tpot_p95_ms": 83.94,
+            "sla_attainment_pct": 0.0,
+            "goodput_rps": 0.0,
+            "throughput_tok_per_s": 10550.6,
+            "usd_per_1m_tokens": 0.199,
+            "trace_sha256": "988400b3884a06436e69f35ac652f89e422543d48ace38552e66fd0f26cf5ca1"
+          },
+          "colocated_cost_sla_adaptive": {
+            "mode": "colocated_tp4_cost_sla_adaptive",
+            "total_gpus": 4,
+            "feasible": true,
+            "completed": 220,
+            "block_leaks": 0,
+            "apc_hit_rate_pct": 53.38,
+            "ttft_p50_ms": 68.16,
+            "ttft_p95_ms": 267.11,
+            "tpot_p50_ms": 20.42,
+            "tpot_p95_ms": 32.94,
+            "sla_attainment_pct": 97.73,
+            "goodput_rps": 15.072,
+            "throughput_tok_per_s": 13888.8,
+            "usd_per_1m_tokens": 0.1512,
+            "trace_sha256": "a6535c4cfd3fd0951d4b4175bd4b0d766875c1bd236959f765f08631a18feefa"
+          },
+          "disaggregated_pd": {
+            "mode": "disaggregated_pd_1P1D",
+            "total_gpus": 4,
+            "feasible": true,
+            "completed": 220,
+            "block_leaks": 0,
+            "prefill_block_leaks": 0,
+            "decode_block_leaks": 0,
+            "apc_hit_rate_pct": 52.64,
+            "mean_kv_transfer_ms": 17.941,
+            "p95_kv_transfer_ms": 33.265,
+            "ttft_p50_ms": 567.46,
+            "ttft_p95_ms": 2421.51,
+            "tpot_p50_ms": 25.16,
+            "tpot_p95_ms": 26.02,
+            "sla_attainment_pct": 0.91,
+            "goodput_rps": 0.116,
+            "throughput_tok_per_s": 11525.2,
+            "usd_per_1m_tokens": 0.1822,
+            "trace_sha256": "d1034bf398e67670c5c6e09650095a66249e1457102b00be1ac64bc46a2376d2"
+          },
+          "pd_tpot_p95_reduction_vs_colocated_fcfs_pct": 69.0,
+          "zero_leaks_all_modes": true
+        }
+      },
+      "Llama-3.1-70B": {
+        "weights_gb": 131.5,
+        "kv_bytes_per_token": 327680,
+        "workload": "long_context_rag_burst",
+        "calibrated_profile": {
+          "compute_efficiency": 0.71,
+          "bw_efficiency": 0.8,
+          "overhead_scale": 1.18,
+          "tp_comm_scale": 1.16,
+          "roofline_blend": 0.17
+        },
+        "comparison": {
+          "gpu_sku": "H100-80G",
+          "model_name": "Llama-3.1-70B",
+          "total_gpus": 8,
+          "pd_split": "1P1D (TP=4/replica)",
+          "kv_link_gbps": 400.0,
+          "colocated_fcfs_chunked": {
+            "mode": "colocated_tp8_fcfs_chunked",
+            "total_gpus": 8,
+            "feasible": true,
+            "completed": 220,
+            "block_leaks": 0,
+            "apc_hit_rate_pct": 0.0,
+            "ttft_p50_ms": 50.25,
+            "ttft_p95_ms": 156.57,
+            "tpot_p50_ms": 11.43,
+            "tpot_p95_ms": 19.53,
+            "sla_attainment_pct": 100.0,
+            "goodput_rps": 15.831,
+            "throughput_tok_per_s": 14257.4,
+            "usd_per_1m_tokens": 0.466,
+            "trace_sha256": "638787a56ae62803112cae6a797a053ea1a3d0d3ab8e73072cced1f913e484a9"
+          },
+          "colocated_cost_sla_adaptive": {
+            "mode": "colocated_tp8_cost_sla_adaptive",
+            "total_gpus": 8,
+            "feasible": true,
+            "completed": 220,
+            "block_leaks": 0,
+            "apc_hit_rate_pct": 53.38,
+            "ttft_p50_ms": 17.02,
+            "ttft_p95_ms": 70.05,
+            "tpot_p50_ms": 8.88,
+            "tpot_p95_ms": 10.93,
+            "sla_attainment_pct": 100.0,
+            "goodput_rps": 15.84,
+            "throughput_tok_per_s": 14265.0,
+            "usd_per_1m_tokens": 0.4658,
+            "trace_sha256": "b429c310dbc501a9b9a84a4e9fbb963fc27bf3e27cd6bce2d3987b33a389fb2b"
+          },
+          "disaggregated_pd": {
+            "mode": "disaggregated_pd_1P1D",
+            "total_gpus": 8,
+            "feasible": true,
+            "completed": 220,
+            "block_leaks": 0,
+            "prefill_block_leaks": 0,
+            "decode_block_leaks": 0,
+            "apc_hit_rate_pct": 53.38,
+            "mean_kv_transfer_ms": 6.856,
+            "p95_kv_transfer_ms": 19.239,
+            "ttft_p50_ms": 33.55,
+            "ttft_p95_ms": 171.32,
+            "tpot_p50_ms": 15.3,
+            "tpot_p95_ms": 15.78,
+            "sla_attainment_pct": 100.0,
+            "goodput_rps": 15.216,
+            "throughput_tok_per_s": 13703.3,
+            "usd_per_1m_tokens": 0.4849,
+            "trace_sha256": "3f680a656306509fa7761751e5c5219f3e140203236c9d664d5117cb70a644df"
+          },
+          "pd_tpot_p95_reduction_vs_colocated_fcfs_pct": 19.19,
+          "zero_leaks_all_modes": true
+        }
+      }
+    },
+    "external_fixture_calibration": {
+      "Llama-3.1-8B-FP16": {
+        "val_mape_pct": 1.592,
+        "ttft_mape_pct": 1.2737,
+        "tpot_mape_pct": 0.4399,
+        "throughput_mape_pct": 3.0622
+      },
+      "Qwen3-8B": {
+        "val_mape_pct": 1.5034,
+        "ttft_mape_pct": 2.4442,
+        "tpot_mape_pct": 0.0919,
+        "throughput_mape_pct": 1.974
+      }
+    },
+    "all_zero_leaks": true
+  },
+  "scale_5000": {
+    "n_requests": 5000,
+    "completed": 5000,
+    "block_leaks": 0,
+    "deterministic_sha256_match": true,
+    "trace_sha256": "d7a0f2d9af9a5ce404b1779a545f6bb32b63c31bb54595c0eed975b384cb0b5f",
+    "run1_wall_s": 0.521,
+    "run2_wall_s": 0.518,
+    "sim_steps": 10800,
+    "apc_hit_rate_pct": 86.43,
+    "sla_attainment_pct": 99.98,
+    "usd_per_1m_tokens": 0.0148
+  }
+}

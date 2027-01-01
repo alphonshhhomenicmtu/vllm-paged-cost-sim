@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiht2027-vllm-sim"
+version = "0.2.0"
+description = "Deterministic discrete-event vLLM PagedAttention + APC + chunked-prefill simulator, homotopy roofline calibrator, and multi-SKU GPU cost Pareto optimizer (ModelScope AIHT2027 Track 3.5)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.8"
+dependencies = ["numpy>=1.17"]
+
+[project.scripts]
+vllm-sim = "src.vllm_sim_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

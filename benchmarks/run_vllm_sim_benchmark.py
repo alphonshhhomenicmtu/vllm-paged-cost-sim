@@ -258,7 +258,26 @@ def run_pareto_benchmark() -> tuple[dict[str, Any], str]:
             "ttft_p95_ms": round(rep.cheapest_sla_point.ttft_p95_ms, 2),
             "tpot_p95_ms": round(rep.cheapest_sla_point.tpot_p95_ms, 2),
         },
+        "highest_goodput_sla": None
+        if rep.highest_goodput_sla_point is None
+        else {
+            "gpu_sku": rep.highest_goodput_sla_point.gpu_sku,
+            "tp_degree": rep.highest_goodput_sla_point.tp_degree,
+            "policy": rep.highest_goodput_sla_point.policy,
+            "max_num_batched_tokens": rep.highest_goodput_sla_point.max_num_batched_tokens,
+            "max_num_seqs": rep.highest_goodput_sla_point.max_num_seqs,
+            "enable_prefix_cache": rep.highest_goodput_sla_point.enable_prefix_cache,
+            "usd_per_1m_tokens": round(rep.highest_goodput_sla_point.usd_per_1m_tokens, 4),
+            "goodput_rps": round(rep.highest_goodput_sla_point.goodput_rps, 3),
+            "ttft_p95_ms": round(rep.highest_goodput_sla_point.ttft_p95_ms, 2),
+            "tpot_p95_ms": round(rep.highest_goodput_sla_point.tpot_p95_ms, 2),
+        },
         "cost_savings_vs_naive_pct": round(rep.cost_savings_vs_naive_pct, 2),
+        "cheapest_sla_goodput_gain_vs_naive_pct": (
+            round(100.0 * (rep.cheapest_sla_point.goodput_rps / rep.naive_baseline_point.goodput_rps - 1.0), 2)
+            if rep.cheapest_sla_point is not None and rep.naive_baseline_point.goodput_rps > 0.0
+            else 0.0
+        ),
         "goodput_gain_vs_naive_pct": round(rep.goodput_gain_vs_naive_pct, 2),
     }
     return summary, table

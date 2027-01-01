@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aiht2027-vllm-sim"
-version = "0.2.1"
+version = "0.2.2"
 description = "Deterministic discrete-event vLLM PagedAttention + APC + chunked-prefill simulator, homotopy roofline calibrator, and multi-SKU GPU cost Pareto optimizer (ModelScope AIHT2027 Track 3.5)"
 readme = "README.md"
 license = { text = "Apache-2.0" }

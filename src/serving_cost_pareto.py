@@ -272,9 +272,22 @@ def format_pareto_report(report: ParetoOptimizationReport) -> str:
         )
     lines.append("-" * 120)
     if report.cheapest_sla_point is not None:
+        cheapest_gp_gain_pct = (
+            100.0 * (report.cheapest_sla_point.goodput_rps / nb.goodput_rps - 1.0)
+            if nb.goodput_rps > 0.0
+            else 0.0
+        )
         lines.append(
             f"Best SLA $/1M Tokens: ${report.cheapest_sla_point.usd_per_1m_tokens:.4f} vs Naive "
             f"${nb.usd_per_1m_tokens:.4f} -> Savings = {report.cost_savings_vs_naive_pct:+.1f}% "
-            f"(Goodput gain = {report.goodput_gain_vs_naive_pct:+.1f}%)"
+            f"(Cheapest-SLA Goodput gain = {cheapest_gp_gain_pct:+.1f}% at "
+            f"{report.cheapest_sla_point.goodput_rps:.2f} req/s)"
+        )
+    if report.highest_goodput_sla_point is not None:
+        hg = report.highest_goodput_sla_point
+        lines.append(
+            f"Peak-Goodput SLA Point: {hg.gpu_sku} TP={hg.tp_degree} {hg.policy} "
+            f"(${hg.usd_per_1m_tokens:.4f}/1M, {hg.goodput_rps:.2f} req/s, "
+            f"Peak Goodput gain = {report.goodput_gain_vs_naive_pct:+.1f}%)"
         )
     return "\n".join(lines)

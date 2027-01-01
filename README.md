@@ -65,7 +65,7 @@ Deterministic discrete-event vLLM simulator, 2-phase homotopy roofline calibrato
 
 - **3-Regime x 4-Policy Agentic Ablation (`A100-80G TP=1`, 500 reqs/regime, `0` leaks)**:
   - `cost_sla_adaptive` is the only policy meeting both `P95 TTFT <= 250 ms` and `P95 TPOT <= 35 ms` across **`3/3` regimes** (`95.2%` / `95.8%` / `100.0%` SLA; **`cost_sla_adaptive P95 TTFT = 241.2 / 233.5 / 80.5 ms`**; `P95 TPOT = 23.6 / 26.4 / 19.1 ms`).
-- **Multi-SKU Pareto Frontier (`451` configs)**: **`-47.8%` `$/1M-token` savings** (`$0.0167/1M` on `RTX-PRO-6000-Blackwell-96G TP=1` vs `$0.0320/1M` naive `H100-80G`) and **`+1020.0%` Goodput gain** (`24.82` vs `2.41 req/s`).
+- **Multi-SKU Pareto Frontier (`451` configs)**: **`-47.8%` `$/1M-token` savings** (`$0.0167/1M` on `RTX-PRO-6000-Blackwell-96G TP=1` vs `$0.0320/1M` naive `H100-80G`), **`+931.9%` Goodput at cheapest SLA** (`24.82` vs `2.41 req/s`, `RTX-PRO-6000-Blackwell-96G TP=1 apc_prefix_aware`), and **`+1020.0%` Goodput at peak-goodput SLA Pareto point** (`26.94` vs `2.41 req/s`, `H100-80G TP=4 fcfs_chunked_prefill`, `$0.1114/1M`).
 - **5,000-Request Scale & Determinism**: **`5,000 / 5,000` completed**, **`0` block leaks**, **`SHA-256 Match = True`** (`d7a0f2d9af9a5ce4...`), `99.98%` SLA, `$0.0148/1M`.
 - *Scope Note*: Bundled fixtures (`bursty_agent_trace.jsonl`, `skewed_rag_trace.csv`) are synthetic external-schema serving traces (not live production GPU telemetry); the `--trace` loader is ready for live vLLM server logs without code changes.
 

@@ -214,7 +214,20 @@
       "ttft_p95_ms": 39.62,
       "tpot_p95_ms": 17.35
     },
+    "highest_goodput_sla": {
+      "gpu_sku": "H100-80G",
+      "tp_degree": 4,
+      "policy": "fcfs_chunked_prefill",
+      "max_num_batched_tokens": 512,
+      "max_num_seqs": 32,
+      "enable_prefix_cache": true,
+      "usd_per_1m_tokens": 0.1114,
+      "goodput_rps": 26.94,
+      "ttft_p95_ms": 5.6,
+      "tpot_p95_ms": 2.27
+    },
     "cost_savings_vs_naive_pct": 47.83,
+    "cheapest_sla_goodput_gain_vs_naive_pct": 931.89,
     "goodput_gain_vs_naive_pct": 1019.96
   },
   "multimodel_pd": {
